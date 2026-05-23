@@ -1,0 +1,44 @@
+﻿@model List<Category>
+
+@Html.ActionLink("Add New", "Create", null,
+new { @class = "btn btn-primary" })
+
+<table class="table table-bordered mt-3">
+
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.Id</td>
+
+            <td>@item.Name</td>
+
+            <td>
+
+                @Html.ActionLink("Details",
+                "Details",
+                        new { id = item.Id },
+                        new { @class = "btn btn-info" })
+
+            @Html.ActionLink("Edit",
+                        "Edit",
+                        new { id = item.Id },
+                        new { @class = "btn btn-warning" })
+
+            @Html.ActionLink("Delete",
+                        "Delete",
+                        new { id = item.Id },
+                        new { @class = "btn btn-danger" })
+
+        </td>
+
+    </tr>
+        }
+
+</table>

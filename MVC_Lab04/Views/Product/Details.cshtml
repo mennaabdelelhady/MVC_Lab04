@@ -1,0 +1,42 @@
+﻿@model Product
+
+<h2>Product Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Id</th>
+        <td>@Model.Id</td>
+    </tr>
+
+    <tr>
+        <th>Title</th>
+        <td>@Model.Title</td>
+    </tr>
+
+    <tr>
+        <th>Description</th>
+        <td>@Model.Description</td>
+    </tr>
+
+    <tr>
+        <th>Price</th>
+        <td>@Model.Price</td>
+    </tr>
+
+    <tr>
+        <th>Count</th>
+        <td>@Model.Count</td>
+    </tr>
+
+    <tr>
+        <th>Expiry Date</th>
+        <td>@Model.ExpiryDate</td>
+    </tr>
+
+    <tr>
+        <th>Category</th>
+        <td>@Model.Category?.Name</td>
+    </tr>
+
+</table>

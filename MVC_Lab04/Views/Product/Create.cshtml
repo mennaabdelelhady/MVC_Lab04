@@ -1,0 +1,54 @@
+﻿@model ProductVM
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label asp-for="Product.Title"></label>
+        <input asp-for="Product.Title" class="form-control" />
+        <span asp-validation-for="Product.Title"></span>
+    </div>
+
+    <div>
+        <label asp-for="Product.Description"></label>
+        <input asp-for="Product.Description" class="form-control" />
+        <span asp-validation-for="Product.Description"></span>
+    </div>
+
+    <div>
+        <label asp-for="Product.Price"></label>
+        <input asp-for="Product.Price" class="form-control" />
+    </div>
+
+    <div>
+        <label asp-for="Product.Count"></label>
+        <input asp-for="Product.Count" class="form-control" />
+    </div>
+
+    <div>
+        <label asp-for="Product.ExpiryDate"></label>
+        <input asp-for="Product.ExpiryDate"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <div>
+        <label asp-for="Product.CategoryId"></label>
+
+        <select asp-for="Product.CategoryId"
+                asp-items="Model.Categories"
+                class="form-control">
+
+            <option value="">Select Category</option>
+
+        </select>
+    </div>
+
+    <button class="btn btn-success mt-3">
+        Save
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

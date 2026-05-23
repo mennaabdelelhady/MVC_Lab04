@@ -1,0 +1,23 @@
+﻿@model Category
+
+@using (Html.BeginForm())
+{
+    <div>
+
+        @Html.LabelFor(m => m.Name)
+
+        @Html.TextBoxFor(m => m.Name,
+        new { @class = "form-control" })
+
+    @Html.ValidationMessageFor(m => m.Name)
+
+</div>
+
+<button class="btn btn-success mt-3">
+    Save
+</button>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
