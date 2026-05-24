@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using MVC_Lab04.Models;
+using Microsoft.AspNetCore.Http;
 
 namespace MVC_Lab04.ViewModels
 {
@@ -8,5 +9,7 @@ namespace MVC_Lab04.ViewModels
         public Product Product { get; set; }
 
         public List<SelectListItem>? Categories { get; set; }
+
+        public IFormFile? ImageFile { get; set; }
     }
 }

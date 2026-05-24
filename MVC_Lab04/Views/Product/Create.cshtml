@@ -1,6 +1,6 @@
 ﻿@model ProductVM
 
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" enctype="multipart/form-data">
 
     <div>
         <label asp-for="Product.Title"></label>
@@ -43,6 +43,18 @@
         </select>
     </div>
 
+    <div>
+        <label asp-for="ImageFile"></label>
+
+        <input asp-for="ImageFile"
+               type="file"
+               class="form-control" />
+
+        <span asp-validation-for="ImageFile"
+              class="text-danger"></span>
+    </div>
+
+
     <button class="btn btn-success mt-3">
         Save
     </button>
@@ -50,5 +62,29 @@
 </form>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        $("#CategoryId").change(function () {
+
+            let catId = $(this).val();
+
+            $.ajax({
+
+                url: "/Product/GetProductsByCategory/" + catId,
+
+                success: function (result) {
+
+                    console.log(result);
+
+                }
+
+            });
+
+        });
+
+    </script>
+}
 }

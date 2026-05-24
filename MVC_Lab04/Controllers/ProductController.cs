@@ -54,11 +54,6 @@ namespace MVC_Lab04.Controllers
         [HttpPost]
         public IActionResult Create(ProductVM vm)
         {
-            if (vm.Product == null)
-            {
-                return Content("Product is NULL");
-            }
-
             bool exists = context.Products
                 .Any(p => p.Title == vm.Product.Title);
 
@@ -69,8 +64,53 @@ namespace MVC_Lab04.Controllers
                     "Title already exists");
             }
 
+            // IMAGE VALIDATION
+
+            if (vm.ImageFile != null)
+            {
+                string extension =
+                    Path.GetExtension(vm.ImageFile.FileName);
+
+                if (extension != ".jpg" &&
+                    extension != ".png")
+                {
+                    ModelState.AddModelError(
+                        "ImageFile",
+                        "Only jpg and png allowed");
+                }
+
+                if (vm.ImageFile.Length > 2_000_000)
+                {
+                    ModelState.AddModelError(
+                        "ImageFile",
+                        "Max size is 2MB");
+                }
+            }
+
             if (ModelState.IsValid)
             {
+                // SAVE IMAGE
+
+                if (vm.ImageFile != null)
+                {
+                    string fileName =
+                        Guid.NewGuid().ToString()
+                        + Path.GetExtension(vm.ImageFile.FileName);
+
+                    string path = Path.Combine(
+                        Directory.GetCurrentDirectory(),
+                        "wwwroot/images",
+                        fileName);
+
+                    using (var stream =
+                           new FileStream(path, FileMode.Create))
+                    {
+                        vm.ImageFile.CopyTo(stream);
+                    }
+
+                    vm.Product.ImageName = fileName;
+                }
+
                 context.Products.Add(vm.Product);
 
                 context.SaveChanges();
@@ -110,6 +150,44 @@ namespace MVC_Lab04.Controllers
         [HttpPost]
         public IActionResult Edit(int id, ProductVM vm)
         {
+            var oldProduct = context.Products
+                .AsNoTracking()
+                .FirstOrDefault(p => p.Id == id);
+
+            if (vm.ImageFile != null)
+            {
+                string oldPath = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "wwwroot/images",
+                    oldProduct.ImageName);
+
+                if (System.IO.File.Exists(oldPath))
+                {
+                    System.IO.File.Delete(oldPath);
+                }
+
+                string fileName =
+                    Guid.NewGuid().ToString()
+                    + Path.GetExtension(vm.ImageFile.FileName);
+
+                string path = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "wwwroot/images",
+                    fileName);
+
+                using (var stream =
+                       new FileStream(path, FileMode.Create))
+                {
+                    vm.ImageFile.CopyTo(stream);
+                }
+
+                vm.Product.ImageName = fileName;
+            }
+            else
+            {
+                vm.Product.ImageName = oldProduct.ImageName;
+            }
+
             if (ModelState.IsValid)
             {
                 context.Products.Update(vm.Product);
@@ -144,6 +222,16 @@ namespace MVC_Lab04.Controllers
         {
             var oldProduct = context.Products.Find(product.Id);
 
+            string path = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot/images",
+                oldProduct.ImageName);
+
+            if (System.IO.File.Exists(path))
+            {
+                System.IO.File.Delete(path);
+            }
+
             context.Products.Remove(oldProduct);
 
             context.SaveChanges();
@@ -163,6 +251,15 @@ namespace MVC_Lab04.Controllers
             }
 
             return Json("Title already exists");
+        }
+
+        public IActionResult GetProductsByCategory(int id)
+        {
+            var products = context.Products
+                .Where(p => p.CategoryId == id)
+                .ToList();
+
+            return Json(products);
         }
     }
 }
